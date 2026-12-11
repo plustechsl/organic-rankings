@@ -2,16 +2,16 @@ from fastapi import APIRouter, Depends, HTTPException, Request
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.database import get_db
-from app.dependencies import get_current_user
+from app.db.database import get_db
+from app.core.dependencies import get_current_user
 from app.models.link import Link
 from app.models.list import LinkList
 from app.models.user import User
 from app.models.user_expertise import UserExpertise
 from app.models.vote import Vote
-from app.net import get_client_ip
-from app.ratelimit import limit_vote
-from app.utils import hash_ip
+from app.core.net import get_client_ip
+from app.core.ratelimit import limit_vote
+from app.core.utils import hash_ip
 
 
 router = APIRouter(

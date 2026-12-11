@@ -2,15 +2,15 @@ import logging
 
 from fastapi import FastAPI
 
-from app.config import (
+from app.core.config import (
     APP_ENV,
     JWT_SECRET,
     JWT_SECRET_DEFAULT,
     TURNSTILE_SECRET_KEY,
 )
-from app.database import Base, SessionLocal, engine
-from app.migrations import ensure_schema_updates
-from app.utils import IP_HASH_SALT, IP_HASH_SALT_DEFAULT
+from app.db.database import Base, SessionLocal, engine
+from app.db.migrations import ensure_schema_updates
+from app.core.utils import IP_HASH_SALT, IP_HASH_SALT_DEFAULT
 from app.models.user import User
 from app.models.category import Category
 from app.models.list import LinkList
@@ -25,20 +25,20 @@ from app.models.vote import Vote
 from app.models.user_reputation import UserReputation
 from app.models.referral import Invitation, ReferralCode
 
-from app.auth import router as auth_router
-from app.admin import router as admin_router
-from app.search import ensure_search_ready, router as search_router
-from app.categories import router as categories_router
-from app.lists import router as lists_router
-from app.links import router as links_router
-from app.link_requests import router as link_requests_router
-from app.tags import router as tags_router
-from app.expertise import router as expertise_router
-from app.votes import router as votes_router
-from app.reputation import router as reputation_router
-from app.users import router as users_router
-from app.referrals import router as referrals_router
-from app.admin_seed import router as admin_seed_router
+from app.routers.auth import router as auth_router
+from app.routers.admin import router as admin_router
+from app.routers.search import ensure_search_ready, router as search_router
+from app.routers.categories import router as categories_router
+from app.routers.lists import router as lists_router
+from app.routers.links import router as links_router
+from app.routers.link_requests import router as link_requests_router
+from app.routers.tags import router as tags_router
+from app.routers.expertise import router as expertise_router
+from app.routers.votes import router as votes_router
+from app.routers.reputation import router as reputation_router
+from app.routers.users import router as users_router
+from app.routers.referrals import router as referrals_router
+from app.routers.admin_seed import router as admin_seed_router
 
 
 logger = logging.getLogger("uvicorn.error")
@@ -86,8 +86,8 @@ def check_production_requirements() -> None:
 
 
 def run_translation_backfill() -> None:
-    from app.translate import translation_enabled
-    from app.translations import backfill_all
+    from app.integrations.translator import translation_enabled
+    from app.services.translations import backfill_all
 
     if not translation_enabled():
         return

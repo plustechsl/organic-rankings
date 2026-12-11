@@ -4,9 +4,9 @@ from fastapi import Depends, Query
 from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
 
-from app.config import TRANSLATION_LANGS
+from app.core.config import TRANSLATION_LANGS
 from app.models.translation import Translation
-from app.translate import translate_texts
+from app.integrations.translator import translate_texts
 
 
 logger = logging.getLogger("uvicorn.error")

@@ -2,12 +2,12 @@ from fastapi import APIRouter, Depends, HTTPException, Request, status
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.config import REFERRAL_POINTS
-from app.database import get_db
-from app.dependencies import get_current_user
+from app.core.config import REFERRAL_POINTS
+from app.db.database import get_db
+from app.core.dependencies import get_current_user
 from app.models.referral import Invitation, ReferralCode
 from app.models.user import User
-from app.ratelimit import (
+from app.core.ratelimit import (
     clear_login_failures,
     limit_login,
     limit_register,
@@ -20,8 +20,8 @@ from app.schemas.auth import (
     ProfileUpdate,
     RegisterRequest,
 )
-from app.security import hash_password, verify_password, create_access_token
-from app.turnstile import verify_turnstile
+from app.core.security import hash_password, verify_password, create_access_token
+from app.integrations.turnstile import verify_turnstile
 
 
 router = APIRouter(

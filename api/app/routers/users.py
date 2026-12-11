@@ -2,14 +2,14 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session, joinedload, selectinload
 
-from app.config import REFERRAL_TO_AURA
-from app.database import get_db
-from app.lists import serialize_list
+from app.core.config import REFERRAL_TO_AURA
+from app.db.database import get_db
+from app.routers.lists import serialize_list
 from app.models.link import Link
 from app.models.list import LinkList
 from app.models.referral import Invitation
 from app.models.user import User
-from app.translations import ensure_translations, get_lang
+from app.services.translations import ensure_translations, get_lang
 
 
 router = APIRouter(

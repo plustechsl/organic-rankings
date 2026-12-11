@@ -1,6 +1,6 @@
 from fastapi import Request
 
-from app.config import TRUSTED_PROXIES
+from app.core.config import TRUSTED_PROXIES
 
 
 def get_client_ip(request: Request) -> str:

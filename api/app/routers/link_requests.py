@@ -5,16 +5,16 @@ from fastapi import APIRouter, Depends, HTTPException, Request
 from sqlalchemy import select
 from sqlalchemy.orm import Session, joinedload
 
-from app.database import get_db
-from app.dependencies import get_current_user
+from app.db.database import get_db
+from app.core.dependencies import get_current_user
 from app.models.link import Link
 from app.models.link_request import LinkRequest
 from app.models.link_tag import LinkTag
 from app.models.list import LinkList
 from app.models.user import User
-from app.ratelimit import limit_creation
+from app.core.ratelimit import limit_creation
 from app.schemas.link_request import LinkRequestCreate, LinkRequestReview
-from app.tags import get_or_create_tag
+from app.routers.tags import get_or_create_tag
 
 
 router = APIRouter(
