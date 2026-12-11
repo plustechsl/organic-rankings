@@ -5,9 +5,9 @@ from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.database import get_db
+from app.db.database import get_db
 from app.models.user import User
-from app.security import JWT_ALGORITHM, JWT_SECRET
+from app.core.security import JWT_ALGORITHM, JWT_SECRET
 
 security = HTTPBearer(
     scheme_name="BearerAuth"

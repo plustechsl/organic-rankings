@@ -6,15 +6,15 @@ from pydantic import BaseModel, field_validator
 from sqlalchemy import or_, select
 from sqlalchemy.orm import Session
 
-from app.database import get_db
-from app.dependencies import require_admin
+from app.db.database import get_db
+from app.core.dependencies import require_admin
 from app.models.category import Category
 from app.models.link import Link
 from app.models.link_tag import LinkTag
 from app.models.list import LinkList
 from app.models.tag import Tag
 from app.models.user import User
-from app.utils import slugify
+from app.core.utils import slugify
 
 
 router = APIRouter(
@@ -283,9 +283,9 @@ def _auto_translate_seed(
     created_links: list[Link],
     tags: list[Tag],
 ) -> None:
-    from app.config import TRANSLATION_LANGS
-    from app.translate import translation_enabled
-    from app.translations import ensure_translations
+    from app.core.config import TRANSLATION_LANGS
+    from app.integrations.translator import translation_enabled
+    from app.services.translations import ensure_translations
 
     if not translation_enabled():
         return

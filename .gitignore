@@ -34,3 +34,7 @@ backups/
 *.tar.gz
 *.sql
 *.sql.gz
+
+# Ficheros auxiliares locales
+estructura.txt
+**/.env

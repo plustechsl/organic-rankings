@@ -5,7 +5,7 @@ import uuid
 import redis
 from fastapi import HTTPException, Request, status
 
-from app.config import (
+from app.core.config import (
     CREATION_RATE_LIMIT,
     CREATION_RATE_WINDOW,
     LOGIN_FAIL_LIMIT,
@@ -24,8 +24,8 @@ from app.config import (
     VOTE_USER_RATE_LIMIT,
     VOTE_USER_RATE_WINDOW,
 )
-from app.net import get_client_ip
-from app.utils import hash_ip
+from app.core.net import get_client_ip
+from app.core.utils import hash_ip
 
 
 logger = logging.getLogger("uvicorn.error")

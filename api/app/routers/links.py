@@ -6,14 +6,14 @@ from fastapi import APIRouter, Depends, HTTPException, Request
 from sqlalchemy import delete, func, select
 from sqlalchemy.orm import Session, joinedload
 
-from app.ai_detect import analyze_text
-from app.categories import get_tags_by_category
-from app.config import TRANSLATION_LANGS
-from app.database import get_db
-from app.dependencies import get_current_user
-from app.page_fetch import fetch_page_metadata, fetch_page_text
-from app.ratelimit import limit_creation, limit_preview
-from app.sensitivity_detect import detect_sensitivity
+from app.services.ai_detect import analyze_text
+from app.routers.categories import get_tags_by_category
+from app.core.config import TRANSLATION_LANGS
+from app.db.database import get_db
+from app.core.dependencies import get_current_user
+from app.integrations.page_fetch import fetch_page_metadata, fetch_page_text
+from app.core.ratelimit import limit_creation, limit_preview
+from app.services.sensitivity_detect import detect_sensitivity
 from app.models.link import Link
 from app.models.link_report import LinkReport
 from app.models.link_tag import LinkTag
@@ -26,8 +26,8 @@ from app.schemas.link import (
     LinkReportCreate,
     LinkUpdate,
 )
-from app.tags import get_or_create_tag
-from app.translations import (
+from app.routers.tags import get_or_create_tag
+from app.services.translations import (
     delete_entity_translations,
     ensure_translations,
     get_lang,
@@ -347,7 +347,7 @@ def create_link(
 
 
 def _auto_translate_link(db: Session, link: Link) -> None:
-    from app.translate import translation_enabled
+    from app.integrations.translator import translation_enabled
 
     if not translation_enabled():
         return

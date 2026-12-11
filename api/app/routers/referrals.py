@@ -4,9 +4,9 @@ from fastapi import APIRouter, Depends
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session, joinedload
 
-from app.config import REFERRAL_POINTS
-from app.database import get_db
-from app.dependencies import get_current_user
+from app.core.config import REFERRAL_POINTS
+from app.db.database import get_db
+from app.core.dependencies import get_current_user
 from app.models.referral import Invitation, ReferralCode
 from app.models.user import User
 

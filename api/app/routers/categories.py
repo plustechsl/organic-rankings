@@ -2,9 +2,9 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy import delete, or_, select
 from sqlalchemy.orm import Session
 
-from app.config import TRANSLATION_LANGS
-from app.database import get_db
-from app.dependencies import require_admin
+from app.core.config import TRANSLATION_LANGS
+from app.db.database import get_db
+from app.core.dependencies import require_admin
 from app.models.category import Category
 from app.models.link import Link
 from app.models.link_tag import LinkTag
@@ -14,12 +14,12 @@ from app.models.translation import Translation
 from app.models.user import User
 from app.models.user_expertise import UserExpertise
 from app.schemas.category import CategoryCreate, CategoryUpdate
-from app.translations import (
+from app.services.translations import (
     delete_entity_translations,
     ensure_translations,
     get_lang,
 )
-from app.utils import slugify
+from app.core.utils import slugify
 
 
 router = APIRouter(
@@ -233,7 +233,7 @@ def create_category(
 
 
 def _auto_translate_category(db: Session, category: Category) -> None:
-    from app.translate import translation_enabled
+    from app.integrations.translator import translation_enabled
 
     if not translation_enabled():
         return

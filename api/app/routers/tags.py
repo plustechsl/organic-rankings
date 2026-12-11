@@ -4,15 +4,15 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.database import get_db
-from app.dependencies import get_current_user, require_admin
+from app.db.database import get_db
+from app.core.dependencies import get_current_user, require_admin
 from app.models.link import Link
 from app.models.link_tag import LinkTag
 from app.models.tag import Tag
 from app.models.user import User
 from app.schemas.tag import LinkTagsAttach
-from app.translations import delete_entity_translations
-from app.utils import slugify
+from app.services.translations import delete_entity_translations
+from app.core.utils import slugify
 
 
 router = APIRouter(

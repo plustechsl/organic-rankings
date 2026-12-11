@@ -4,8 +4,8 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session, joinedload
 
-from app.database import get_db
-from app.dependencies import require_admin, require_moderator
+from app.db.database import get_db
+from app.core.dependencies import require_admin, require_moderator
 from app.models.link import Link
 from app.models.link_report import LinkReport
 from app.models.list import LinkList

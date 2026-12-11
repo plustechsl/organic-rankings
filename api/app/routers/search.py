@@ -5,16 +5,16 @@ from fastapi import APIRouter, Depends, Query
 from sqlalchemy import and_, case, func, or_, select, text
 from sqlalchemy.orm import Session, aliased
 
-from app.config import TRANSLATION_LANGS
-from app.database import engine, get_db
+from app.core.config import TRANSLATION_LANGS
+from app.db.database import engine, get_db
 from app.models.category import Category
 from app.models.link import Link
 from app.models.link_tag import LinkTag
 from app.models.list import LinkList
 from app.models.tag import Tag
 from app.models.translation import Translation
-from app.translations import ensure_translations, get_lang
-from app.utils import slugify
+from app.services.translations import ensure_translations, get_lang
+from app.core.utils import slugify
 
 
 FUZZY_MIN_WORD_LENGTH = 5

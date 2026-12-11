@@ -101,3 +101,28 @@ viven en los volúmenes de Docker (`postgres_data`, `redis_data`).
   desechables: no hace falta incluirlo en backups.
 - **Sin Alembic**: el esquema se crea con `create_all` al arrancar; una
   restauración de backup trae su propio esquema.
+
+## Estructura del proyecto
+
+```
+organic-rankings/
+├── api/
+│   ├── Dockerfile
+│   ├── requirements.txt
+│   └── app/
+│       ├── main.py
+│       ├── core/          # config, security, dependencies, ratelimit, net, utils
+│       ├── db/            # database (engine/sesión), migrations (ALTER TABLE ligeros)
+│       ├── models/        # SQLAlchemy
+│       ├── schemas/       # Pydantic
+│       ├── routers/       # endpoints HTTP (auth, links, lists, admin, admin_seed, ...)
+│       ├── services/      # lógica de dominio (translations, ai_detect, sensitivity_detect)
+│       └── integrations/  # servicios externos (translator, turnstile, page_fetch)
+├── web/                   # Next.js (app/[locale]/..., components, lib)
+├── scripts/               # backup.sh, restore.sh, seed_list.py
+├── docker-compose.yml
+├── docker-compose.dev.yml
+├── AGENTS.md / CLAUDE.md  # guía para agentes (raíz); web/ tiene la suya propia de Next.js
+└── .env.example
+```
+

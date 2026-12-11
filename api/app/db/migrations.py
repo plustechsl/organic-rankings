@@ -1,6 +1,6 @@
 from sqlalchemy import text
 
-from app.database import engine
+from app.db.database import engine
 
 
 COLUMNS = (

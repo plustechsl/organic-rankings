@@ -2,21 +2,21 @@ from fastapi import APIRouter, Depends, HTTPException, Request
 from sqlalchemy import delete, select
 from sqlalchemy.orm import Session, joinedload, selectinload
 
-from app.config import TRANSLATION_LANGS
-from app.database import get_db
-from app.dependencies import get_current_user
-from app.ratelimit import limit_creation
+from app.core.config import TRANSLATION_LANGS
+from app.db.database import get_db
+from app.core.dependencies import get_current_user
+from app.core.ratelimit import limit_creation
 from app.models.category import Category
 from app.models.list import LinkList
 from app.models.translation import Translation
 from app.models.user import User
 from app.schemas.list import ListCreate, ListUpdate
-from app.translations import (
+from app.services.translations import (
     delete_entity_translations,
     ensure_translations,
     get_lang,
 )
-from app.utils import slugify
+from app.core.utils import slugify
 
 
 router = APIRouter(
@@ -214,7 +214,7 @@ def create_list(
 
 
 def _auto_translate_list(db: Session, link_list: LinkList) -> None:
-    from app.translate import translation_enabled
+    from app.integrations.translator import translation_enabled
 
     if not translation_enabled():
         return

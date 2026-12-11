@@ -5,12 +5,12 @@ import urllib.request
 
 from fastapi import HTTPException, Request, status
 
-from app.config import (
+from app.core.config import (
     TURNSTILE_SECRET_KEY,
     TURNSTILE_TIMEOUT,
     TURNSTILE_VERIFY_URL,
 )
-from app.net import get_client_ip
+from app.core.net import get_client_ip
 
 
 logger = logging.getLogger("uvicorn.error")
